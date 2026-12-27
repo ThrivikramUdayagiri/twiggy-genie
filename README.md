@@ -2,8 +2,8 @@
 
 AI food-ordering agent with a remote Streamable HTTP MCP server (`/mcp`), server-side safety guardrails and a code-enforced confirmation gate.
 
-- **Live URL:** https://smart-ordering-mcp.onrender.com (free tier; the first request can take about a minute)
-- **MCP endpoint:** https://smart-ordering-mcp.onrender.com/mcp
+- **Live URL:** https://twiggy-genie-t9x5.onrender.com (free tier; the first request can take about a minute)
+- **MCP endpoint:** https://twiggy-genie-t9x5.onrender.com/mcp
 - **Design:** see `ARCHITECTURE.md`
 
 ## What it does
@@ -31,7 +31,7 @@ uvicorn app.main:app --reload --port 8000
 
 ## Get a test token
 ```bash
-curl -X POST https://smart-ordering-mcp.onrender.com/api/eval/token \
+curl -X POST https://twiggy-genie-t9x5.onrender.com/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
@@ -39,13 +39,13 @@ curl -X POST https://smart-ordering-mcp.onrender.com/api/eval/token \
 ## Connect an MCP client
 In MCP Inspector (`npx @modelcontextprotocol/inspector`) choose **Streamable HTTP**, enter the MCP endpoint, add the header `Authorization: Bearer <TOKEN>`, then Connect → List Tools. For Cursor:
 ```json
-{"mcpServers":{"twiggy-genie":{"url":"https://smart-ordering-mcp.onrender.com/mcp","headers":{"Authorization":"Bearer <TOKEN>"}}}}
+{"mcpServers":{"twiggy-genie":{"url":"https://twiggy-genie-t9x5.onrender.com/mcp","headers":{"Authorization":"Bearer <TOKEN>"}}}}
 ```
 
 ## Tests
 ```bash
 pytest -v
-python -m evals.run --base-url https://smart-ordering-mcp.onrender.com --delay 30
+python -m evals.run --base-url https://twiggy-genie-t9x5.onrender.com --delay 30
 ```
 
 ## Eval results
